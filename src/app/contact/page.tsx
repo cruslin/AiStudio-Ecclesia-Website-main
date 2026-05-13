@@ -1,13 +1,46 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Send, MessageSquare, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+
+type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [status, setStatus] = useState<Status>('idle');
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('loading');
+    try {
+      await addDoc(collection(db, 'contacts'), {
+        ...form,
+        createdAt: serverTimestamp(),
+      });
+      setStatus('success');
+      setForm({ firstName: '', lastName: '', email: '', subject: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
+  };
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -35,31 +68,85 @@ export default function Contact() {
           {/* Form */}
           <div className="bg-white p-10 md:p-16 rounded-[3rem] shadow-sm border border-gray-100">
             <h2 className="text-3xl font-bold mb-8">Send us a message</h2>
-            <form className="space-y-6">
+
+            {status === 'success' && (
+              <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-2xl text-green-700 font-medium">
+                Message sent! We'll get back to you shortly.
+              </div>
+            )}
+            {status === 'error' && (
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 font-medium">
+                Something went wrong. Please try again.
+              </div>
+            )}
+
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-bold uppercase tracking-wider text-gray-400">First Name</label>
-                  <Input placeholder="John" className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors" />
+                  <Input
+                    name="firstName"
+                    value={form.firstName}
+                    onChange={handleChange}
+                    placeholder="John"
+                    required
+                    className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors"
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-bold uppercase tracking-wider text-gray-400">Last Name</label>
-                  <Input placeholder="Doe" className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors" />
+                  <Input
+                    name="lastName"
+                    value={form.lastName}
+                    onChange={handleChange}
+                    placeholder="Doe"
+                    required
+                    className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors"
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold uppercase tracking-wider text-gray-400">Email Address</label>
-                <Input type="email" placeholder="john@example.com" className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors" />
+                <Input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="john@example.com"
+                  required
+                  className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors"
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold uppercase tracking-wider text-gray-400">Subject</label>
-                <Input placeholder="How can we help?" className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors" />
+                <Input
+                  name="subject"
+                  value={form.subject}
+                  onChange={handleChange}
+                  placeholder="How can we help?"
+                  required
+                  className="rounded-xl py-6 border-gray-100 focus:border-black transition-colors"
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold uppercase tracking-wider text-gray-400">Message</label>
-                <Textarea placeholder="Your message here..." className="rounded-xl min-h-[150px] border-gray-100 focus:border-black transition-colors" />
+                <Textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Your message here..."
+                  required
+                  className="rounded-xl min-h-[150px] border-gray-100 focus:border-black transition-colors"
+                />
               </div>
-              <Button className="w-full py-8 rounded-2xl text-lg font-bold group">
-                Send Message <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              <Button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full py-8 rounded-2xl text-lg font-bold group"
+              >
+                {status === 'loading' ? 'Sending...' : (
+                  <>Send Message <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /></>
+                )}
               </Button>
             </form>
           </div>
@@ -133,9 +220,9 @@ export default function Contact() {
 
       {/* Map Placeholder */}
       <section className="h-[400px] w-full bg-gray-200 relative overflow-hidden">
-        <img 
-          src="https://picsum.photos/seed/map/1920/400" 
-          alt="Map" 
+        <img
+          src="https://picsum.photos/seed/map/1920/400"
+          alt="Map"
           className="w-full h-full object-cover grayscale opacity-50"
           referrerPolicy="no-referrer"
         />

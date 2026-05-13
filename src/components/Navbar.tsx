@@ -101,13 +101,11 @@ export default function Navbar() {
         {/* Mobile Navigation */}
         <div className="md:hidden">
           <Sheet>
-            <SheetTrigger 
-              render={
-                <Button variant="ghost" size="icon" className={isScrolled ? "text-black" : "text-white"}>
-                  <Menu className="w-6 h-6" />
-                </Button>
-              }
-            />
+            <SheetTrigger
+              render={<Button variant="ghost" size="icon" className={isScrolled ? "text-black" : "text-white"} />}
+            >
+              <Menu className="w-6 h-6" />
+            </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <div className="flex flex-col gap-8 mt-12">
                 {navLinks.map((link) => (

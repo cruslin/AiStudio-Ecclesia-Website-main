@@ -29,7 +29,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setRole(userDoc.data().role);
           } else {
             // Default role for the primary user email
-            if (user.email === "Sidney.Imiewanlan@gmail.com") {
+            if (user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
               setRole('admin');
             } else {
               setRole('user');
@@ -37,7 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }
         } catch (error) {
           console.error("Error fetching user role:", error);
-          if (user.email === "Sidney.Imiewanlan@gmail.com") {
+          if (user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
             setRole('admin');
           }
         }
