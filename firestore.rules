@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: users
+    // Fields: uid (string), email (string), role (string: admin|editor)
+    //
+    // Collection: services
+    // Fields: title (string), time (string), description (string), icon (string), order (number)
+    //
+    // Collection: events
+    // Fields: title (string), date (string), time (string), location (string), category (string), image (string)
+    //
+    // Collection: messages
+    // Fields: title (string), speaker (string), date (string), thumbnail (string), isLatest (bool)
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
+         request.auth.token.email == "Sidney.Imiewanlan@gmail.com");
+    }
+
+    function isEditor() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor'] ||
+         request.auth.token.email == "Sidney.Imiewanlan@gmail.com");
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    match /messages/{messageId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+  }
+}

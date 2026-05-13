@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "service": {
+      "title": "Service",
+      "description": "A church service or recurring meeting",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the service" },
+        "time": { "type": "string", "description": "Time of the service (e.g., Sundays | 9:00 AM)" },
+        "description": { "type": "string", "description": "Short description of the service" },
+        "icon": { "type": "string", "description": "Lucide icon name" },
+        "order": { "type": "number", "description": "Display order" }
+      },
+      "required": ["title", "time", "description", "icon"]
+    },
+    "event": {
+      "title": "Event",
+      "description": "An upcoming church event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the event" },
+        "date": { "type": "string", "description": "Date of the event" },
+        "time": { "type": "string", "description": "Time range of the event" },
+        "location": { "type": "string", "description": "Location of the event" },
+        "category": { "type": "string", "description": "Category (e.g., Worship, Conference)" },
+        "image": { "type": "string", "description": "URL of the event image" },
+        "description": { "type": "string", "description": "Detailed description" }
+      },
+      "required": ["title", "date", "time", "location", "category", "image"]
+    },
+    "message": {
+      "title": "Message",
+      "description": "A sermon or teaching message",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the message" },
+        "speaker": { "type": "string", "description": "Name of the speaker" },
+        "date": { "type": "string", "description": "Date the message was delivered" },
+        "duration": { "type": "string", "description": "Duration of the message" },
+        "thumbnail": { "type": "string", "description": "URL of the thumbnail image" },
+        "videoUrl": { "type": "string", "description": "URL of the video (YouTube/Vimeo)" },
+        "description": { "type": "string", "description": "Summary of the message" },
+        "isLatest": { "type": "boolean", "description": "Whether this is the featured latest message" }
+      },
+      "required": ["title", "speaker", "date", "thumbnail"]
+    },
+    "user": {
+      "title": "User",
+      "description": "Application user with roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "editor"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": "service",
+      "description": "Collection of church services"
+    },
+    "/events/{eventId}": {
+      "schema": "event",
+      "description": "Collection of church events"
+    },
+    "/messages/{messageId}": {
+      "schema": "message",
+      "description": "Collection of sermon messages"
+    },
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles and roles"
+    }
+  }
+}
