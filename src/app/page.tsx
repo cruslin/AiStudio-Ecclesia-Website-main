@@ -81,60 +81,62 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[85vh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src="https://picsum.photos/seed/church/1920/1080"
             alt="Hero Background"
-            className="w-full h-full object-cover brightness-[0.4]"
+            className="w-full h-full object-cover brightness-[0.45]"
             referrerPolicy="no-referrer"
           />
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(201,168,76,0.22),transparent_30%)]" />
         </div>
-        
+
         <div className="relative z-10 text-center px-6 max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-block border px-5 py-2 mb-6 text-xs tracking-widest uppercase" style={{ color: 'var(--gold)', borderColor: 'rgba(201,168,76,0.4)', fontFamily: 'Cinzel, serif' }}>
+            <div className="inline-block border px-6 py-2 mb-6 text-xs tracking-[0.32em] uppercase" style={{ color: 'var(--gold)', borderColor: 'rgba(201,168,76,0.45)', fontFamily: 'Cinzel, serif' }}>
               Apostolic · Prophetic · Kingdom
             </div>
-            <h1 className="text-6xl md:text-8xl font-black text-white mb-6 tracking-tighter" style={{ fontFamily: 'Cinzel, serif' }}>
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-6 tracking-tight" style={{ fontFamily: 'Cinzel, serif' }}>
               Welcome Home
             </h1>
-            <div className="w-20 h-px mx-auto mb-6" style={{ background: 'linear-gradient(90deg,transparent,var(--gold),transparent)' }} />
-            <p className="text-xl md:text-2xl mb-10 font-light max-w-2xl mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.75)', fontFamily: 'Crimson Pro, serif', fontStyle: 'italic' }}>
+            <div className="mx-auto mb-8 h-px w-24 bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent" />
+            <p className="text-lg sm:text-xl md:text-2xl mb-12 font-light max-w-2xl mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.82)', fontFamily: 'Crimson Pro, serif', fontStyle: 'italic' }}>
               Word, Kingdom and Worship.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/connect">
-                <Button size="lg" className="rounded-sm px-8 py-7 text-sm font-bold tracking-widest uppercase w-full sm:w-auto" style={{ background: 'var(--gold)', color: 'var(--deep)' }}>
+                <Button size="lg" className="rounded-full px-8 py-5 text-sm font-semibold tracking-[0.24em] uppercase w-full sm:w-auto" style={{ background: 'var(--gold)', color: 'var(--deep)' }}>
                   New Here?
                 </Button>
               </Link>
               <Link href="/give">
-                <Button size="lg" variant="outline" className="rounded-sm px-8 py-7 text-sm font-bold tracking-widest uppercase text-white border-white/30 hover:bg-white/10 w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="rounded-full px-8 py-5 text-sm font-semibold tracking-[0.24em] uppercase text-white border-white/30 hover:bg-white/10 w-full sm:w-auto">
                   Give / Sow
                 </Button>
               </Link>
               <Link href="/message">
-                <Button size="lg" variant="outline" className="rounded-sm px-8 py-7 text-sm font-bold tracking-widest uppercase text-white border-white/30 hover:bg-white/10 w-full sm:w-auto">
-                  Latest Message <Play className="ml-2 w-4 h-4 fill-current" />
+                <Button size="lg" variant="outline" className="rounded-full px-8 py-5 text-sm font-semibold tracking-[0.24em] uppercase text-white border-white/30 hover:bg-white/10 w-full sm:w-auto">
+                  Latest Message <Play className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
             </div>
           </motion.div>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/60 flex flex-col items-center gap-2"
         >
-          <span className="text-xs uppercase tracking-[0.3em]">Scroll to explore</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent"></div>
+          <span className="text-xs uppercase tracking-[0.35em]">Scroll to explore</span>
+          <div className="w-[1px] h-12 bg-gradient-to-b from-white/60 to-transparent" />
         </motion.div>
       </section>
 
@@ -167,14 +169,14 @@ export default function Home() {
               const Icon = getIcon(service.icon);
               return (
                 <motion.div key={index} variants={itemVariants}>
-                  <Card className="h-full border-none shadow-none bg-gray-50 hover:bg-gray-100 transition-colors group cursor-pointer">
+                  <Card className="h-full border border-slate-200/80 bg-white shadow-[0_30px_70px_-50px_rgba(15,23,42,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <CardContent className="p-8">
-                      <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                        <Icon className="w-6 h-6 text-black" />
+                      <div className="w-14 h-14 rounded-3xl bg-slate-100 flex items-center justify-center mb-6 shadow-sm">
+                        <Icon className="w-6 h-6 text-[var(--gold)]" />
                       </div>
-                      <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-                      <p className="text-primary font-semibold text-sm mb-4">{service.time}</p>
-                      <p className="text-gray-500 text-sm leading-relaxed">
+                      <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
+                      <p className="text-[var(--gold)] font-semibold text-sm mb-4">{service.time}</p>
+                      <p className="text-slate-600 text-sm leading-relaxed">
                         {service.description}
                       </p>
                     </CardContent>
@@ -182,7 +184,7 @@ export default function Home() {
                 </motion.div>
               );
             }) : (
-              <p className="text-gray-400 col-span-full text-center py-12">No services scheduled yet.</p>
+              <p className="text-slate-400 col-span-full text-center py-12">No services scheduled yet.</p>
             )}
           </motion.div>
         </div>
@@ -252,14 +254,12 @@ export default function Home() {
           {exploreItems.map((item, index) => (
             <motion.div key={index} variants={itemVariants}>
               <Link href={item.href}>
-                <div className="group p-8 rounded-sm border border-gray-200 bg-white hover:border-[var(--gold)] transition-all duration-300 cursor-pointer flex flex-col items-center text-center">
-                  <div className="w-16 h-16 rounded-sm bg-gray-50 flex items-center justify-center mb-6 group-hover:text-white transition-colors" style={{ '--tw-bg-opacity': '1' } as React.CSSProperties}
-                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--gold)')}
-                    onMouseLeave={e => (e.currentTarget.style.background = '')}>
+                <div className="group p-8 rounded-[2rem] border border-slate-200 bg-white shadow-sm hover:border-[var(--gold)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-[1.5rem] bg-slate-100 flex items-center justify-center mb-6 text-[var(--gold)] transition-all duration-300 group-hover:bg-[var(--gold)] group-hover:text-white">
                     <item.icon className="w-8 h-8" />
                   </div>
-                  <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Cinzel, serif' }}>{item.title}</h3>
-                  <p className="text-gray-500 text-sm">{item.description}</p>
+                  <h3 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Cinzel, serif' }}>{item.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{item.description}</p>
                 </div>
               </Link>
             </motion.div>

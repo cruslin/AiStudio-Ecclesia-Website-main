@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -21,6 +21,7 @@ const navLinks = [
   { name: 'Give', href: '/give', isExternal: false },
   { name: 'Prayer', href: '/prayer', isExternal: false },
   { name: 'Grow', href: '/ministries', isExternal: false },
+  { name: 'Live', href: '/livestream', isExternal: false },
 ];
 
 export default function Navbar() {
@@ -37,14 +38,16 @@ export default function Navbar() {
 
   const NavItem = ({ link }: { link: typeof navLinks[0] }) => {
     const isActive = pathname === link.href;
+    const isLive = link.href === '/livestream';
     const className = cn(
-      'text-sm font-medium transition-colors hover:opacity-70',
-      isScrolled ? 'text-black' : 'text-white',
-      isActive && (isScrolled ? 'text-primary' : 'text-white/70')
+      'text-sm font-semibold transition-colors hover:text-[var(--gold)]',
+      isScrolled ? 'text-slate-700' : 'text-white',
+      isActive && 'text-[var(--gold)]'
     );
 
     return (
-      <Link href={link.href} className={className}>
+      <Link href={link.href} className={cn(className, 'flex items-center gap-1.5')}>
+        {isLive && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
         {link.name}
       </Link>
     );
@@ -53,8 +56,8 @@ export default function Navbar() {
   const MobileNavItem = ({ link }: { link: typeof navLinks[0] }) => {
     const isActive = pathname === link.href;
     const className = cn(
-      "text-2xl font-bold transition-colors hover:text-primary",
-      isActive ? "text-primary" : "text-black"
+      'text-2xl font-bold transition-colors',
+      isActive ? 'text-[var(--gold)]' : 'text-slate-900'
     );
 
     return (
@@ -67,11 +70,11 @@ export default function Navbar() {
   return (
     <nav
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4',
-        isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent'
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300 px-6 py-4',
+        isScrolled ? 'bg-white/90 backdrop-blur-xl border-b border-white/80 shadow-sm' : 'bg-transparent'
       )}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'var(--gold)' }}>
             <span className="font-bold text-xl" style={{ color: 'var(--deep)', fontFamily: 'Cinzel, serif' }}>E</span>
@@ -103,17 +106,17 @@ export default function Navbar() {
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger
-              render={<Button variant="ghost" size="icon" className={isScrolled ? "text-black" : "text-white"} />}
+              render={<Button variant="ghost" size="icon" className={isScrolled ? 'text-slate-700' : 'text-white'} />}
             >
               <Menu className="w-6 h-6" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetContent side="right" className="w-[280px] sm:w-[360px]">
               <div className="flex flex-col gap-8 mt-12">
                 {navLinks.map((link) => (
                   <MobileNavItem key={link.name} link={link} />
                 ))}
                 <Link href="/connect" className="w-full">
-                  <Button className="w-full py-6 text-lg rounded-sm mt-4" style={{ background: 'var(--gold)', color: 'var(--deep)' }}>
+                  <Button className="w-full py-5 text-lg rounded-full mt-4" style={{ background: 'var(--gold)', color: 'var(--deep)' }}>
                     New Here?
                   </Button>
                 </Link>
