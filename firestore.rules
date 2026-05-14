@@ -1,62 +1,129 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // ===============================================================
-    // Assumed Data Model
-    // ===============================================================
-    // Collection: users
-    // Fields: uid (string), email (string), role (string: admin|editor)
-    //
-    // Collection: services
-    // Fields: title (string), time (string), description (string), icon (string), order (number)
-    //
-    // Collection: events
-    // Fields: title (string), date (string), time (string), location (string), category (string), image (string)
-    //
-    // Collection: messages
-    // Fields: title (string), speaker (string), date (string), thumbnail (string), isLatest (bool)
 
-    // ===============================================================
-    // Helper Functions
-    // ===============================================================
+    // ── Helper functions ─────────────────────────────────────────────────────
+
     function isAuthenticated() {
       return request.auth != null;
     }
 
     function isAdmin() {
-      return isAuthenticated() && 
-        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
-         request.auth.token.email == "Sidney.Imiewanlan@gmail.com");
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+        request.auth.token.email == "Sidney.Imiewanlan@gmail.com"
+      );
     }
 
     function isEditor() {
-      return isAuthenticated() && 
-        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor'] ||
-         request.auth.token.email == "Sidney.Imiewanlan@gmail.com");
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'editor'] ||
+        request.auth.token.email == "Sidney.Imiewanlan@gmail.com"
+      );
     }
 
-    // ===============================================================
-    // Rules
-    // ===============================================================
-
+    // ── Users ────────────────────────────────────────────────────────────────
+    // Only admins manage user records; users can read their own.
     match /users/{userId} {
       allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ── Public content (anyone can read, editors can write) ──────────────────
+
+    match /services/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    match /announcements/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    match /events/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    match /messages/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    match /sermons/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    match /hubs/{id} {
+      allow read: if true;
+      allow create, update, delete: if isEditor();
+    }
+
+    // Site-wide config document (doc id: "main")
+    match /site_config/{id} {
+      allow read: if true;
       allow write: if isAdmin();
     }
 
-    match /services/{serviceId} {
-      allow read: if true;
-      allow write: if isEditor();
+    // ── Testimonies ──────────────────────────────────────────────────────────
+    // Anyone can submit; only approved ones are readable publicly.
+    // Editors can approve / delete.
+    match /testimonies/{id} {
+      allow read: if resource.data.approved == true || isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name','title','body'])
+        && request.resource.data.approved == false;
+      allow update, delete: if isEditor();
     }
 
-    match /events/{eventId} {
-      allow read: if true;
-      allow write: if isEditor();
+    // ── Prayer requests ──────────────────────────────────────────────────────
+    // Anyone can submit. Only editors (and the submitter) can read all;
+    // public-flagged requests are readable by all.
+    match /prayer_requests/{id} {
+      allow read: if resource.data.public == true || isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name','request'])
+        && request.resource.data.answered == false;
+      allow update, delete: if isEditor();
     }
 
-    match /messages/{messageId} {
-      allow read: if true;
-      allow write: if isEditor();
+    // ── Hub applications ─────────────────────────────────────────────────────
+    // Anyone can apply; only editors can read/manage.
+    match /hub_applications/{id} {
+      allow read: if isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['hubName','leader','email','area'])
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isEditor();
+    }
+
+    // ── Public write-only collections (forms) ────────────────────────────────
+    // No public read — editors only.
+
+    match /contacts/{id} {
+      allow read: if isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['firstName','lastName','email','message']);
+    }
+
+    match /first_timers/{id} {
+      allow read: if isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name']);
+    }
+
+    match /newsletter_subscribers/{id} {
+      allow read: if isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['email']);
+    }
+
+    match /giving_records/{id} {
+      allow read: if isEditor();
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name','email','amount','category']);
     }
   }
 }

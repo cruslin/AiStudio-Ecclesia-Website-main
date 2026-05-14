@@ -11,8 +11,8 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Ecclesia Embassy",
-  description: "A community where faith meets purpose.",
+  title: "The Ecclesia Embassy",
+  description: "Apostolic · Prophetic · Kingdom. Word, Kingdom and Worship. Raising Word-cultured Ambassadors.",
 };
 
 import { AuthProvider } from "@/components/AuthProvider";

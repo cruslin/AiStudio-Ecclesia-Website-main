@@ -1,78 +1,184 @@
 {
   "entities": {
     "service": {
-      "title": "Service",
-      "description": "A church service or recurring meeting",
-      "type": "object",
+      "description": "Recurring church service / meeting",
       "properties": {
-        "title": { "type": "string", "description": "Title of the service" },
-        "time": { "type": "string", "description": "Time of the service (e.g., Sundays | 9:00 AM)" },
-        "description": { "type": "string", "description": "Short description of the service" },
-        "icon": { "type": "string", "description": "Lucide icon name" },
-        "order": { "type": "number", "description": "Display order" }
+        "title":       { "type": "string" },
+        "time":        { "type": "string", "example": "Sundays | 8:00 AM" },
+        "description": { "type": "string" },
+        "icon":        { "type": "string", "description": "Lucide icon name" },
+        "order":       { "type": "number" }
       },
-      "required": ["title", "time", "description", "icon"]
+      "required": ["title","time","description","icon","order"]
+    },
+    "announcement": {
+      "description": "News / announcements shown on the home page",
+      "properties": {
+        "title":     { "type": "string" },
+        "date":      { "type": "string", "example": "May 2026" },
+        "body":      { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["title","date","body"]
     },
     "event": {
-      "title": "Event",
-      "description": "An upcoming church event",
-      "type": "object",
+      "description": "Upcoming church event or program",
       "properties": {
-        "title": { "type": "string", "description": "Title of the event" },
-        "date": { "type": "string", "description": "Date of the event" },
-        "time": { "type": "string", "description": "Time range of the event" },
-        "location": { "type": "string", "description": "Location of the event" },
-        "category": { "type": "string", "description": "Category (e.g., Worship, Conference)" },
-        "image": { "type": "string", "description": "URL of the event image" },
-        "description": { "type": "string", "description": "Detailed description" }
+        "title":       { "type": "string" },
+        "date":        { "type": "string" },
+        "time":        { "type": "string" },
+        "location":    { "type": "string" },
+        "category":    { "type": "string", "example": "Conference | Training | Community" },
+        "image":       { "type": "string", "description": "Image URL" },
+        "description": { "type": "string" }
       },
-      "required": ["title", "date", "time", "location", "category", "image"]
+      "required": ["title","date","time","location","category"]
     },
     "message": {
-      "title": "Message",
-      "description": "A sermon or teaching message",
-      "type": "object",
+      "description": "Video sermon / teaching message",
       "properties": {
-        "title": { "type": "string", "description": "Title of the message" },
-        "speaker": { "type": "string", "description": "Name of the speaker" },
-        "date": { "type": "string", "description": "Date the message was delivered" },
-        "duration": { "type": "string", "description": "Duration of the message" },
-        "thumbnail": { "type": "string", "description": "URL of the thumbnail image" },
-        "videoUrl": { "type": "string", "description": "URL of the video (YouTube/Vimeo)" },
-        "description": { "type": "string", "description": "Summary of the message" },
-        "isLatest": { "type": "boolean", "description": "Whether this is the featured latest message" }
+        "title":       { "type": "string" },
+        "speaker":     { "type": "string" },
+        "date":        { "type": "string" },
+        "duration":    { "type": "string" },
+        "thumbnail":   { "type": "string" },
+        "videoUrl":    { "type": "string" },
+        "description": { "type": "string" },
+        "isLatest":    { "type": "boolean" }
       },
-      "required": ["title", "speaker", "date", "thumbnail"]
+      "required": ["title","speaker","date","thumbnail"]
+    },
+    "sermon": {
+      "description": "Audio sermon",
+      "properties": {
+        "title":     { "type": "string" },
+        "preacher":  { "type": "string" },
+        "date":      { "type": "string" },
+        "audioUrl":  { "type": "string" },
+        "category":  { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["title","preacher","date"]
+    },
+    "hub": {
+      "description": "CITH (Church in the House) community hub",
+      "properties": {
+        "name":    { "type": "string" },
+        "area":    { "type": "string" },
+        "leader":  { "type": "string" },
+        "phone":   { "type": "string" },
+        "day":     { "type": "string", "example": "Thursdays 6:00 PM" },
+        "members": { "type": "number" }
+      },
+      "required": ["name","area","leader","day"]
+    },
+    "hub_application": {
+      "description": "Application to register a new CITH hub",
+      "properties": {
+        "hubName":   { "type": "string" },
+        "leader":    { "type": "string" },
+        "email":     { "type": "string" },
+        "phone":     { "type": "string" },
+        "area":      { "type": "string" },
+        "time":      { "type": "string" },
+        "status":    { "type": "string", "enum": ["pending","approved","rejected"] },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["hubName","leader","email","area","status"]
+    },
+    "prayer_request": {
+      "description": "Public or private prayer request",
+      "properties": {
+        "name":      { "type": "string" },
+        "email":     { "type": "string" },
+        "request":   { "type": "string" },
+        "public":    { "type": "boolean" },
+        "answered":  { "type": "boolean" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["name","request","public","answered"]
+    },
+    "testimony": {
+      "description": "Member testimony (requires admin approval before display)",
+      "properties": {
+        "name":      { "type": "string" },
+        "title":     { "type": "string" },
+        "body":      { "type": "string" },
+        "approved":  { "type": "boolean" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["name","title","body","approved"]
+    },
+    "contact": {
+      "description": "Contact form submission",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName":  { "type": "string" },
+        "email":     { "type": "string" },
+        "subject":   { "type": "string" },
+        "message":   { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["firstName","lastName","email","message"]
+    },
+    "first_timer": {
+      "description": "New visitor registration",
+      "properties": {
+        "name":      { "type": "string" },
+        "email":     { "type": "string" },
+        "phone":     { "type": "string" },
+        "source":    { "type": "string", "example": "Social Media | Friend | Walk-in" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["name"]
+    },
+    "site_config": {
+      "description": "Single document (id: main) for site-wide settings",
+      "properties": {
+        "heroBadge":      { "type": "string" },
+        "heroTitle":      { "type": "string" },
+        "heroSubtitle":   { "type": "string" },
+        "livestreamUrl":  { "type": "string" },
+        "livestreamTitle":{ "type": "string" },
+        "footerAddress":  { "type": "string" },
+        "footerEmail":    { "type": "string" },
+        "footerPhone":    { "type": "string" },
+        "youtubeUrl":     { "type": "string" },
+        "instagramUrl":   { "type": "string" },
+        "facebookUrl":    { "type": "string" }
+      }
     },
     "user": {
-      "title": "User",
-      "description": "Application user with roles",
-      "type": "object",
+      "description": "Authenticated user with role assignment",
       "properties": {
-        "uid": { "type": "string" },
-        "email": { "type": "string" },
+        "uid":         { "type": "string" },
+        "email":       { "type": "string" },
         "displayName": { "type": "string" },
-        "role": { "type": "string", "enum": ["admin", "editor"] }
+        "role":        { "type": "string", "enum": ["admin","editor"] }
       },
-      "required": ["uid", "email", "role"]
+      "required": ["uid","email","role"]
     }
   },
-  "firestore": {
-    "/services/{serviceId}": {
-      "schema": "service",
-      "description": "Collection of church services"
-    },
-    "/events/{eventId}": {
-      "schema": "event",
-      "description": "Collection of church events"
-    },
-    "/messages/{messageId}": {
-      "schema": "message",
-      "description": "Collection of sermon messages"
-    },
-    "/users/{userId}": {
-      "schema": "user",
-      "description": "User profiles and roles"
-    }
+  "firestore_collections": {
+    "/services/{id}":           { "schema": "service",        "public_read": true,  "public_write": false },
+    "/announcements/{id}":      { "schema": "announcement",   "public_read": true,  "public_write": false },
+    "/events/{id}":             { "schema": "event",          "public_read": true,  "public_write": false },
+    "/messages/{id}":           { "schema": "message",        "public_read": true,  "public_write": false },
+    "/sermons/{id}":            { "schema": "sermon",         "public_read": true,  "public_write": false },
+    "/hubs/{id}":               { "schema": "hub",            "public_read": true,  "public_write": false },
+    "/hub_applications/{id}":   { "schema": "hub_application","public_read": false, "public_write": "create-only (status=pending)" },
+    "/prayer_requests/{id}":    { "schema": "prayer_request", "public_read": "approved=true only", "public_write": "create-only (answered=false)" },
+    "/testimonies/{id}":        { "schema": "testimony",      "public_read": "approved=true only", "public_write": "create-only (approved=false)" },
+    "/contacts/{id}":           { "schema": "contact",        "public_read": false, "public_write": "create-only" },
+    "/first_timers/{id}":       { "schema": "first_timer",    "public_read": false, "public_write": "create-only" },
+    "/newsletter_subscribers/{id}": { "schema": "inline",    "public_read": false, "public_write": "create-only" },
+    "/giving_records/{id}":     { "schema": "inline",         "public_read": false, "public_write": "create-only" },
+    "/site_config/{id}":        { "schema": "site_config",    "public_read": true,  "public_write": false },
+    "/users/{id}":              { "schema": "user",           "public_read": false, "public_write": false }
+  },
+  "auth": {
+    "provider": "Google (Firebase Auth)",
+    "admin_fallback_env": "NEXT_PUBLIC_ADMIN_EMAIL",
+    "roles": ["admin", "editor"]
   }
 }

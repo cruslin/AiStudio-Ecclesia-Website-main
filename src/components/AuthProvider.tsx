@@ -2,8 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 
 interface AuthContextType {
   user: User | null;
@@ -19,31 +18,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setUser(user);
-      if (user) {
-        // Check for role in Firestore
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      setUser(firebaseUser);
+
+      if (firebaseUser) {
         try {
-          const userDoc = await getDoc(doc(db, 'users', user.uid));
-          if (userDoc.exists()) {
-            setRole(userDoc.data().role);
+          const idToken = await firebaseUser.getIdToken();
+          const res = await fetch('/api/auth/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            setRole(data.role ?? 'user');
           } else {
-            // Default role for the primary user email
-            if (user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
-              setRole('admin');
-            } else {
-              setRole('user');
-            }
+            // Fallback: email-based admin check
+            setRole(
+              firebaseUser.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
+                ? 'admin'
+                : 'user'
+            );
           }
-        } catch (error) {
-          console.error("Error fetching user role:", error);
-          if (user.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
-            setRole('admin');
-          }
+        } catch {
+          setRole(
+            firebaseUser.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
+              ? 'admin'
+              : 'user'
+          );
         }
       } else {
         setRole(null);
       }
+
       setLoading(false);
     });
 

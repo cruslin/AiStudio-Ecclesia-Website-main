@@ -15,11 +15,12 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { name: 'Home', href: '/', isExternal: false },
   { name: 'About', href: '/about', isExternal: false },
-  { name: 'Ministries', href: '/ministries', isExternal: false },
+  { name: 'Resources', href: '/message', isExternal: false },
   { name: 'Events', href: '/events', isExternal: false },
-  { name: 'Connect', href: '/connect', isExternal: false },
-  { name: 'Contact', href: '/contact', isExternal: false },
-  { name: 'Latest Message', href: '/message', isExternal: false },
+  { name: 'CITH', href: '/connect', isExternal: false },
+  { name: 'Give', href: '/give', isExternal: false },
+  { name: 'Prayer', href: '/prayer', isExternal: false },
+  { name: 'Grow', href: '/ministries', isExternal: false },
 ];
 
 export default function Navbar() {
@@ -72,28 +73,28 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
-            <span className="text-white font-bold text-xl">E</span>
+          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'var(--gold)' }}>
+            <span className="font-bold text-xl" style={{ color: 'var(--deep)', fontFamily: 'Cinzel, serif' }}>E</span>
           </div>
           <span className={cn(
-            "font-bold text-xl tracking-tight transition-colors",
+            "font-bold text-sm tracking-widest uppercase transition-colors",
             isScrolled ? "text-black" : "text-white"
-          )}>
-            ECCLESIA
+          )} style={{ fontFamily: 'Cinzel, serif', letterSpacing: '2px' }}>
+            The Ecclesia Embassy
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <NavItem key={link.name} link={link} />
           ))}
-          <Link href="/give">
-            <Button 
-              variant={isScrolled ? "default" : "secondary"}
-              className="rounded-full px-6"
+          <Link href="/connect">
+            <Button
+              className="rounded-sm px-5 text-xs font-bold tracking-widest uppercase"
+              style={{ background: 'var(--gold)', color: 'var(--deep)', fontFamily: 'inherit' }}
             >
-              Give / Sow
+              New Here?
             </Button>
           </Link>
         </div>
@@ -111,9 +112,9 @@ export default function Navbar() {
                 {navLinks.map((link) => (
                   <MobileNavItem key={link.name} link={link} />
                 ))}
-                <Link href="/give" className="w-full">
-                  <Button className="w-full py-6 text-lg rounded-xl mt-4">
-                    Give / Sow
+                <Link href="/connect" className="w-full">
+                  <Button className="w-full py-6 text-lg rounded-sm mt-4" style={{ background: 'var(--gold)', color: 'var(--deep)' }}>
+                    New Here?
                   </Button>
                 </Link>
               </div>

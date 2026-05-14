@@ -1,42 +1,28 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Target, Users, History, Heart, Shield, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const values = [
   {
-    title: 'Love First',
-    description: 'We believe in radical love that transcends boundaries and reflects the heart of the Father.',
-    icon: Heart,
+    icon: '📖',
+    title: 'Word-Centred',
+    description: 'The Word of God is our foundation, guide, and final authority in all things.',
   },
   {
-    title: 'Excellence',
-    description: 'Doing our best with what we have, as unto the Lord in every detail.',
-    icon: Zap,
+    icon: '👑',
+    title: 'Kingdom Minded',
+    description: 'We build for eternity, not earthly gain. Every activity advances the Kingdom of God.',
   },
   {
-    title: 'Integrity',
-    description: 'Living consistently with the Word of God, both in public and in private.',
-    icon: Shield,
-  },
-];
-
-const leaders = [
-  {
-    name: 'Pastor John Doe',
-    role: 'Lead Pastor',
-    image: 'https://i.pravatar.cc/300?img=12',
+    icon: '🤝',
+    title: 'Community',
+    description: 'We grow together. Iron sharpens iron; we build one another up in faith and love.',
   },
   {
-    name: 'Pastor Jane Smith',
-    role: 'Executive Pastor',
-    image: 'https://i.pravatar.cc/300?img=45',
-  },
-  {
-    name: 'Min. David Wilson',
-    role: 'Worship Director',
-    image: 'https://i.pravatar.cc/300?img=32',
+    icon: '🌍',
+    title: 'Global Influence',
+    description: 'Raising ambassadors who impact every sphere of society with the culture of Heaven.',
   },
 ];
 
@@ -44,127 +30,104 @@ export default function About() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="pt-40 pb-24 px-6 bg-black text-white">
+      <section className="pt-40 pb-24 px-6 text-white text-center" style={{ background: 'var(--deep)' }}>
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <Badge className="bg-white/10 text-white border-white/20 mb-6">Our Story</Badge>
-            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter">
-              WE ARE <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">ECCLESIA</span>
+            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--gold)', fontFamily: 'Cinzel, serif' }}>Who We Are</p>
+            <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tighter" style={{ fontFamily: 'Cinzel, serif' }}>
+              About The<br />Ecclesia Embassy
             </h1>
-            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed">
-              Founded on the principles of the early church, we are a community dedicated to authentic worship, spiritual growth, and impactful service.
+            <div className="w-20 h-px mx-auto mb-6" style={{ background: 'linear-gradient(90deg,transparent,var(--gold),transparent)' }} />
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.65)', fontFamily: 'Crimson Pro, serif', fontStyle: 'italic' }}>
+              Raising Word-cultured Ambassadors
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Leadership Profile */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-16 items-start">
+            <div className="w-full lg:w-72 h-80 rounded-sm bg-gray-100 flex items-center justify-center shrink-0 overflow-hidden" style={{ background: 'var(--deep3)' }}>
+              <span className="text-8xl">👤</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--gold)', fontFamily: 'Cinzel, serif' }}>Leadership</p>
+              <h2 className="text-4xl md:text-5xl font-bold mb-3 tracking-tight" style={{ fontFamily: 'Cinzel, serif' }}>
+                Brother Victor Oluwadamilare
+              </h2>
+              <p className="text-xl mb-8" style={{ fontFamily: 'Crimson Pro, serif', fontStyle: 'italic', color: 'var(--gold)' }}>
+                Lead Brother — The Ecclesia Embassy
+              </p>
+              <div className="w-12 h-0.5 mb-8" style={{ background: 'var(--gold)' }} />
+              <p className="text-gray-600 text-lg leading-relaxed" style={{ fontFamily: 'Crimson Pro, serif' }}>
+                The Ecclesia Embassy is a gospel church committed to nurturing Word-cultured ambassadors who represent the Kingdom of God with excellence, character, and power. We believe that the Church is not just a gathering — it is a living, functioning Ecclesia: the called-out assembly of God, raised to govern, influence, and transform every sphere of society.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="py-24 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--gold)', fontFamily: 'Cinzel, serif' }}>Our Foundation</p>
+            <h2 className="text-4xl font-bold tracking-tight mb-4" style={{ fontFamily: 'Cinzel, serif' }}>Core Values</h2>
+            <div className="w-12 h-0.5 mx-auto" style={{ background: 'var(--gold)' }} />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="p-10 bg-white rounded-sm border border-gray-100 hover:border-[var(--gold)] transition-colors text-center"
+              >
+                <div className="text-4xl mb-4">{value.icon}</div>
+                <h3 className="text-lg font-bold mb-4" style={{ fontFamily: 'Cinzel, serif' }}>{value.title}</h3>
+                <p className="text-gray-500 leading-relaxed text-sm">{value.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Vision / Mandate */}
+      <section className="py-24 px-6 text-white text-center" style={{ background: 'var(--deep)' }}>
+        <div className="max-w-3xl mx-auto">
+          <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--gold)', fontFamily: 'Cinzel, serif' }}>The Vision</p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight" style={{ fontFamily: 'Cinzel, serif' }}>The Apostolic Mandate</h2>
+          <div className="w-16 h-px mx-auto mb-10" style={{ background: 'linear-gradient(90deg,transparent,var(--gold),transparent)' }} />
+          <p className="text-xl leading-relaxed" style={{ color: 'rgba(255,255,255,0.75)', fontFamily: 'Crimson Pro, serif', fontStyle: 'italic' }}>
+            We are committed to equipping believers with deep biblical knowledge and spiritual maturity. The Ecclesia Embassy exists to establish a generation of word-cultured ambassadors — men and women who understand God's Word thoroughly, live it authentically, and represent Christ powerfully in their families, workplaces, and communities.
+          </p>
         </div>
       </section>
 
       {/* Vision & Mission */}
       <section className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
-          <div className="space-y-8">
-            <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center">
-              <Target className="w-8 h-8 text-black" />
-            </div>
-            <h2 className="text-4xl font-bold tracking-tight">Our Vision</h2>
-            <p className="text-gray-500 text-lg leading-relaxed">
-              To see a world transformed by the love and power of God, one life at a time. We envision a community where every individual is empowered to fulfill their divine purpose.
+          <div className="space-y-6">
+            <div className="w-12 h-0.5" style={{ background: 'var(--gold)' }} />
+            <h2 className="text-4xl font-bold tracking-tight" style={{ fontFamily: 'Cinzel, serif' }}>Our Vision</h2>
+            <p className="text-gray-500 text-lg leading-relaxed" style={{ fontFamily: 'Crimson Pro, serif' }}>
+              To see a generation of Word-cultured ambassadors raised across every sphere of society — in families, workplaces, governments, arts, and beyond — reflecting the culture of heaven and advancing the Kingdom of God.
             </p>
           </div>
-          <div className="space-y-8">
-            <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center">
-              <Users className="w-8 h-8 text-black" />
-            </div>
-            <h2 className="text-4xl font-bold tracking-tight">Our Mission</h2>
-            <p className="text-gray-500 text-lg leading-relaxed">
-              To make disciples of all nations, teaching them the Word of God and equipping them to live out their faith in every sphere of influence.
+          <div className="space-y-6">
+            <div className="w-12 h-0.5" style={{ background: 'var(--gold)' }} />
+            <h2 className="text-4xl font-bold tracking-tight" style={{ fontFamily: 'Cinzel, serif' }}>Our Mission</h2>
+            <p className="text-gray-500 text-lg leading-relaxed" style={{ fontFamily: 'Crimson Pro, serif' }}>
+              To make disciples of all nations, teaching them the Word of God and equipping them to live as authentic ambassadors of the Kingdom — in the Ecclesia, in the house, and in every nation.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-24 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto text-center mb-16">
-          <h2 className="text-4xl font-bold tracking-tight mb-4">Core Values</h2>
-          <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-            These are the pillars that support everything we do at Ecclesia.
-          </p>
-        </div>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {values.map((value, i) => (
-            <div key={i} className="p-10 bg-white rounded-3xl shadow-sm border border-gray-100 hover:border-black transition-colors">
-              <value.icon className="w-10 h-10 mb-6" />
-              <h3 className="text-2xl font-bold mb-4">{value.title}</h3>
-              <p className="text-gray-500 leading-relaxed">{value.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Leadership */}
-      <section className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Our Leadership</h2>
-              <p className="text-gray-500 text-lg max-w-xl">
-                Meet the team dedicated to serving and guiding our community.
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
-            {leaders.map((leader, i) => (
-              <div key={i} className="group">
-                <div className="aspect-square rounded-3xl overflow-hidden mb-6 bg-gray-100">
-                  <img 
-                    src={leader.image} 
-                    alt={leader.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <h3 className="text-2xl font-bold">{leader.name}</h3>
-                <p className="text-gray-500">{leader.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* History */}
-      <section className="py-24 px-6 bg-black text-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <Badge className="bg-white/10 text-white border-white/20">Our Journey</Badge>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">How it all started</h2>
-            <p className="text-gray-400 text-lg leading-relaxed">
-              Ecclesia began in 2015 as a small prayer meeting in a living room. What started with just 12 people has grown into a vibrant community of thousands, all united by a shared passion for God and people.
-            </p>
-            <p className="text-gray-400 text-lg leading-relaxed">
-              Throughout the years, we've seen countless lives changed, families restored, and communities impacted. Our history is a testament to God's faithfulness and the power of a committed group of believers.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div className="aspect-[3/4] rounded-2xl overflow-hidden">
-                <img src="https://picsum.photos/seed/history1/400/600" alt="History" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-              </div>
-              <div className="aspect-square rounded-2xl overflow-hidden">
-                <img src="https://picsum.photos/seed/history2/400/400" alt="History" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-              </div>
-            </div>
-            <div className="space-y-4 pt-12">
-              <div className="aspect-square rounded-2xl overflow-hidden">
-                <img src="https://picsum.photos/seed/history3/400/400" alt="History" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-              </div>
-              <div className="aspect-[3/4] rounded-2xl overflow-hidden">
-                <img src="https://picsum.photos/seed/history4/400/600" alt="History" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-              </div>
-            </div>
           </div>
         </div>
       </section>

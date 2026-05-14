@@ -51,12 +51,12 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <Badge className="bg-primary/10 text-primary border-primary/20 mb-6">Contact Us</Badge>
-            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter">
-              GET IN <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-black to-gray-400">TOUCH</span>
+            <p className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: 'var(--gold)', fontFamily: 'Cinzel, serif' }}>Reach Out</p>
+            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter" style={{ fontFamily: 'Cinzel, serif' }}>
+              Get in Touch
             </h1>
-            <p className="text-xl md:text-2xl text-gray-500 max-w-3xl leading-relaxed">
-              Have a question, a prayer request, or just want to say hello? We'd love to hear from you.
+            <p className="text-xl md:text-2xl text-gray-500 max-w-3xl leading-relaxed" style={{ fontFamily: 'Crimson Pro, serif' }}>
+              Have a question, a prayer request, or want to register a hub? We&apos;d love to hear from you.
             </p>
           </motion.div>
         </div>
@@ -162,7 +162,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">Visit Us</h4>
-                    <p className="text-gray-500">123 Ecclesia Way, Faith City, FC 12345</p>
+                    <p className="text-gray-500">Abuja, Nigeria</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-6">
@@ -171,7 +171,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">Call Us</h4>
-                    <p className="text-gray-500">+1 (234) 567-8900</p>
+                    <p className="text-gray-500">+234 XXX XXX XXXX</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-6">
@@ -180,7 +180,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">Email Us</h4>
-                    <p className="text-gray-500">hello@ecclesiaembassy.org</p>
+                    <p className="text-gray-500">hello@theecclesiaembassy.org</p>
                   </div>
                 </div>
               </div>
@@ -209,7 +209,7 @@ export default function Contact() {
                 <MessageSquare className="w-6 h-6 text-primary" />
                 <h3 className="text-xl font-bold">Prayer Request?</h3>
               </div>
-              <p className="text-gray-400 mb-6">Our intercessory team is ready to stand with you in prayer. Send us your request and we will pray for you.</p>
+              <p className="text-gray-400 mb-6">Our intercession team is ready to stand with you in prayer. Share your request and we will pray with you.</p>
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-xl w-full">
                 Submit Prayer Request
               </Button>
