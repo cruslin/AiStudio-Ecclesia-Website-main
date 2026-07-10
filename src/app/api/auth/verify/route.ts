@@ -3,16 +3,25 @@ import { adminAuth, adminDb } from '@/lib/firebase-admin';
 
 export async function POST(req: NextRequest) {
   try {
-    const { idToken } = await req.json();
+    const authorization = req.headers.get('authorization');
+    const idToken = authorization?.startsWith('Bearer ')
+      ? authorization.slice(7)
+      : null;
+
     if (!idToken) return NextResponse.json({ error: 'Missing token' }, { status: 400 });
 
     const decoded = await adminAuth.verifyIdToken(idToken);
 
-    // Fetch role from Firestore
+    // Prefer custom claim set by set-role route; fall back to Firestore doc; then env var
+    const claimRole = decoded.role as string | undefined;
+    if (claimRole) {
+      return NextResponse.json({ uid: decoded.uid, email: decoded.email, role: claimRole });
+    }
+
     const userDoc = await adminDb.collection('users').doc(decoded.uid).get();
     const role = userDoc.exists
       ? userDoc.data()?.role
-      : decoded.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
+      : decoded.email === process.env.ADMIN_EMAIL
         ? 'admin'
         : 'user';
 

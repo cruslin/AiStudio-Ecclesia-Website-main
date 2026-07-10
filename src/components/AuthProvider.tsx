@@ -26,26 +26,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const idToken = await firebaseUser.getIdToken();
           const res = await fetch('/api/auth/verify', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ idToken }),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${idToken}`,
+            },
           });
           if (res.ok) {
             const data = await res.json();
             setRole(data.role ?? 'user');
           } else {
-            // Fallback: email-based admin check
-            setRole(
-              firebaseUser.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
-                ? 'admin'
-                : 'user'
-            );
+            setRole('user');
           }
         } catch {
-          setRole(
-            firebaseUser.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL
-              ? 'admin'
-              : 'user'
-          );
+          setRole('user');
         }
       } else {
         setRole(null);

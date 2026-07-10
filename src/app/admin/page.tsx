@@ -435,8 +435,11 @@ export default function AdminDashboard() {
       const idToken = await user!.getIdToken();
       const res = await fetch('/api/admin/seed', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken }),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({}),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);

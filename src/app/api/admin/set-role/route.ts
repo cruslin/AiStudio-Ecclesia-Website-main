@@ -1,13 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
 
-// POST /api/admin/set-role  { idToken, targetUid, role }
+// POST /api/admin/set-role
+// Headers: Authorization: Bearer <idToken>
+// Body: { targetUid, role }
 // Only callable by an existing admin.
 export async function POST(req: NextRequest) {
   try {
-    const { idToken, targetUid, role } = await req.json();
+    const authorization = req.headers.get('authorization');
+    const idToken = authorization?.startsWith('Bearer ')
+      ? authorization.slice(7)
+      : null;
 
-    if (!idToken || !targetUid || !role) {
+    if (!idToken) {
+      return NextResponse.json({ error: 'Missing authorization header' }, { status: 401 });
+    }
+
+    const { targetUid, role } = await req.json();
+
+    if (!targetUid || !role) {
       return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
     }
 
@@ -22,7 +33,8 @@ export async function POST(req: NextRequest) {
     const callerRole = callerDoc.exists ? callerDoc.data()?.role : null;
     const isAdmin =
       callerRole === 'admin' ||
-      decoded.email === process.env.NEXT_PUBLIC_ADMIN_EMAIL;
+      (decoded.role as string | undefined) === 'admin' ||
+      decoded.email === process.env.ADMIN_EMAIL;
 
     if (!isAdmin) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
@@ -34,11 +46,12 @@ export async function POST(req: NextRequest) {
       { merge: true }
     );
 
-    // Also set custom claim so the JWT carries the role
+    // Set custom claim so the JWT carries the role going forward
     await adminAuth.setCustomUserClaims(targetUid, { role });
 
     return NextResponse.json({ success: true, uid: targetUid, role });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Internal error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

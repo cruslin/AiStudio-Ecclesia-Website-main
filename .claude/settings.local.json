@@ -5,7 +5,12 @@
       "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\HP\" -Recurse -Directory -Depth 6 -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq \".git\" } | ForEach-Object { $_.Parent.FullName })",
       "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\HP\\\\Desktop\", \"C:\\\\Users\\\\HP\\\\Documents\", \"C:\\\\Users\\\\HP\\\\Downloads\" -Recurse -Directory -Depth 4 -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq \".git\" } | ForEach-Object { $_.Parent.FullName })",
       "PowerShell(head -20 2>&1)",
-      "PowerShell(git -C \"C:\\\\Users\\\\HP\\\\AiStudio-Ecclesia-Website-main\" init)"
+      "PowerShell(git -C \"C:\\\\Users\\\\HP\\\\AiStudio-Ecclesia-Website-main\" init)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(dir node_modules\\\\.bin\\\\next*)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
     ]
   }
 }
